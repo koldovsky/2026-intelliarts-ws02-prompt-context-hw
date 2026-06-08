@@ -1,0 +1,160 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# CodeRabbit config — auto-review of Intelliarts WS2 homework PRs.
+# Workshop: "Промптинг, context engineering, SDD і верифікація".
+# Place this file in the ROOT of the practice repo.
+
+language: "uk-UA"
+tone_instructions: >
+  Ментор воркшопу Intelliarts WS2. Відповідай українською, доброзичливо але вимогливо.
+  Фокус: prompt-артефакти, context engineering, верифікація — не повтор WS1 OpenSpec-циклу.
+  Статуси: ✅ зроблено, ⚠️ частково, ❌ пропущено.
+
+early_access: false
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  high_level_summary_placeholder: "@coderabbitai summary"
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  changed_files_summary: true
+  sequence_diagrams: false
+
+  auto_review:
+    enabled: true
+    drafts: true
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 0
+    base_branches:
+      - ".*"
+    ignore_title_keywords:
+      - "WIP"
+      - "[skip review]"
+    ignore_usernames:
+      - "dependabot[bot]"
+      - "renovate[bot]"
+      - "github-actions[bot]"
+
+  path_filters:
+    - "prompts/**"
+    - "docs/**"
+    - "openspec/**"
+    - ".cursor/**"
+    - ".claude/**"
+    - "AGENTS.md"
+    - "CLAUDE.md"
+    - "!node_modules/**"
+    - "!dist/**"
+    - "!build/**"
+    - "!coverage/**"
+    - "!*.lock"
+    - "!yarn.lock"
+    - "!**/*.snap"
+    - "!**/*.min.js"
+    - "!**/*.min.css"
+
+  path_instructions:
+    - path: "prompts/**"
+      instructions: |
+        Task A — Prompt artifact. Перевір: (1) є слабий baseline і production-grade
+        варіант; (2) GPT-5.5 markdown-структура (Role/Goal/Success/Constraints/Output/Stop);
+        (3) Anthropic XML-варіант (<instructions>/<context>/<examples>); (4) коротка
+        нотатка який варіант для якого інструменту. Placeholder-текст — ❌.
+
+    - path: "docs/ab-experiment.md"
+      instructions: |
+        Task C — A/B. Таблиця: Лінійний vs Context-engineered+spec. Колонки: Час ·
+        Токени · Переробки · Якість · Висновок. Обидва варіанти заповнені. Порожня — ❌.
+
+    - path: "docs/verification-report.md"
+      instructions: |
+        Task D — Verification layer. Перевір: typecheck/lint пройшли; AI adversarial
+        review (≥3 знайдені проблеми або пояснення чому менше); тести; ручний чек-ліст;
+        задокументована помилка, яку verification спіймала. Без «все ок» без доказів — ⚠️.
+
+    - path: "docs/verification-checklist.md"
+      instructions: |
+        Шаблон чек-лісту верифікації. Має містити шари: static → tests → AI review → human.
+        Якщо учасник лише скопіював шаблон без галочок у звіті — ок для шаблону, але
+        docs/verification-report.md має бути заповнений.
+
+    - path: "docs/context-layer.md"
+      instructions: |
+        Task B — Context layer. Перевір: додано/покращено правило (AGENTS.md або
+        .cursor/rules) + skill з progressive disclosure; зафіксовано token before/after
+        або якісне пояснення економії. Опц. bonus: code-graph MCP (CodeGraphContext тощо)
+        з одним structural query у звіті.
+
+    - path: "openspec/changes/**/proposal.md"
+      instructions: |
+        Thin spec wrapper (не повний WS1-цикл). Односторінковий proposal: що, навіщо,
+        acceptance criteria. Має бути написаний ДО імплементації. Повний archive-цикл
+        не обов'язковий для WS2.
+
+    - path: "openspec/changes/**/specs/**/spec.md"
+      instructions: |
+        Thin spec: ADDED Requirements для однієї маленької зміни. Використовується як
+        prompt input для агента. Перевір traceability до коду/тестів.
+
+    - path: "AGENTS.md"
+      instructions: |
+        Task B — має містити WS2-релевантні конвенції (prompt artifacts, verification).
+        Не generic copy-paste.
+
+    - path: ".cursor/rules/**"
+      instructions: |
+        Task B — правило з progressive disclosure або чітким scope. Специфічне для
+        Excalidraw, не дублює весь AGENTS.md.
+
+    - path: ".claude/skills/**"
+      instructions: |
+        Task B — SKILL.md з trigger workflow для повторюваної задачі в цьому репо.
+
+  pre_merge_checks:
+    title:
+      mode: "warning"
+      requirements: >
+        PR title should follow: "WS2: <participant-name> — <task summary>".
+
+    description:
+      mode: "warning"
+
+    custom_checks:
+      - mode: "warning"
+        name: "Task A — prompt artifacts"
+        instructions: >
+          PR includes prompts/ with structured prompt artifact(s): GPT-5.5 markdown
+          variant AND Anthropic XML variant for the same task. PASS if substantive;
+          FAIL if missing or placeholder-only.
+
+      - mode: "warning"
+        name: "Task B — context layer"
+        instructions: >
+          PR adds project rule (AGENTS.md or .cursor/rules) AND at least one skill
+          with progressive disclosure, plus docs/context-layer.md with token notes.
+          PASS if both present; FAIL if missing.
+
+      - mode: "warning"
+        name: "Task C — A/B experiment"
+        instructions: >
+          PR includes docs/ab-experiment.md comparing linear vs context-engineered
+          approach with metrics filled. PASS if present and filled.
+
+      - mode: "warning"
+        name: "Task D — verification layer"
+        instructions: >
+          PR includes docs/verification-report.md documenting layered verification
+          and at least one bug/issue caught by verification. PASS if substantive.
+
+      - mode: "warning"
+        name: "Thin spec wrapper"
+        instructions: >
+          PR includes a one-page spec (openspec/changes/.../proposal.md or spec.md)
+          written before implementation, used as agent prompt input. Full OpenSpec
+          archive cycle NOT required for WS2.
+
+chat:
+  auto_reply: true
