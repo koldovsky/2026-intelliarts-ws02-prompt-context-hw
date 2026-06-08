@@ -4,12 +4,12 @@
 
 ### Rule
 
-- Path: `AGENTS.md` / `.cursor/rules/...`
+- Path: `AGENTS.md` / `CLAUDE.md` / vendor rules file
 - Що кодифікує:
 
 ### Skill (progressive disclosure)
 
-- Path: `.claude/skills/...` або `.cursor/skills/...`
+- Path: `skills/<name>/SKILL.md` (vendor: `.cursor/skills`, `.claude/skills`, …)
 - Trigger / коли підвантажується:
 
 ## Token impact

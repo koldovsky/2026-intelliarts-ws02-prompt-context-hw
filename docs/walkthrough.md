@@ -15,7 +15,7 @@ cd 2026-intelliarts-ws02-prompt-context-hw
 git checkout -b ws02/<github-username>
 ```
 
-**Prerequisites:** Cursor / Claude Code · Node 22+ · WS1 термінологія (Memory Bank,
+**Prerequisites:** coding agent (будь-який IDE/CLI) · Node 22+ · WS1 термінологія (Memory Bank,
 OpenSpec — оглядово).
 
 ---
@@ -35,10 +35,10 @@ OpenSpec — оглядово).
 
 ## Task B — Context layer (~30 хв)
 
-1. **Правило:** покращіть `AGENTS.md` або додайте `.cursor/rules/*.mdc` — одна
+1. **Правило:** покращіть `AGENTS.md` / `CLAUDE.md` або vendor rules file — одна
    повторювана потреба команди (тести, елементи, експорт).
-2. **Skill:** progressive disclosure — важкий контекст у `.claude/skills/` або
-   `.cursor/skills/`, не в кожному чаті.
+2. **Skill:** progressive disclosure — `skills/<name>/SKILL.md` (або vendor path),
+   не в кожному чаті.
 3. Зафіксуйте в `docs/context-layer.md`: що додали, token before/after (або /cost).
 
 **Bonus (опц.):** підключіть code-graph MCP ([CodeGraphContext](https://github.com/CodeGraphContext/CodeGraphContext),
