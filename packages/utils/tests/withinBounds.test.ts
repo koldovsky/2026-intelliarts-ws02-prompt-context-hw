@@ -93,6 +93,24 @@ describe("isElementInsideBBox()", () => {
     expect(isElementInsideBBox(makeElement(0, 0, 100, 100), bbox)).toBe(true);
     expect(isElementInsideBBox(makeElement(10, 10, 90, 90), bbox)).toBe(true);
   });
+
+  it("distinguishes a rotated element from an equal axis-aligned bbox", () => {
+    const bbox = makeBBox(0, 0, 100, 100);
+    const rotated = API.createElement({
+      type: "rectangle",
+      x: 0,
+      y: 0,
+      width: 100,
+      height: 100,
+      angle: Math.PI / 4,
+    });
+
+    expect(isElementInsideBBox(makeElement(0, 0, 100, 100), bbox)).toBe(true);
+    expect(isElementInsideBBox(rotated, bbox)).toBe(false);
+    expect(elementPartiallyOverlapsWithOrContainsBBox(rotated, bbox)).toBe(
+      true,
+    );
+  });
 });
 
 describe("elementPartiallyOverlapsWithOrContainsBBox()", () => {
@@ -258,6 +276,42 @@ describe("elementsOverlappingBBox()", () => {
         ],
       }),
     ).toEqual([rectInside]);
+  });
+
+  it("handles rotated elements without confusing overlap and containment", () => {
+    const bbox = makeBBox(0, 0, 100, 100);
+    const rotatedRect = API.createElement({
+      type: "rectangle",
+      x: 0,
+      y: 0,
+      width: 100,
+      height: 100,
+      angle: Math.PI / 4,
+    });
+
+    expect(
+      elementsOverlappingBBox({
+        bounds: bbox,
+        type: "inside",
+        elements: [rotatedRect],
+      }),
+    ).toEqual([]);
+
+    expect(
+      elementsOverlappingBBox({
+        bounds: bbox,
+        type: "overlap",
+        elements: [rotatedRect],
+      }),
+    ).toEqual([rotatedRect]);
+
+    expect(
+      elementsOverlappingBBox({
+        bounds: bbox,
+        type: "contain",
+        elements: [rotatedRect],
+      }),
+    ).toEqual([rotatedRect]);
   });
 
   // TODO test linear, freedraw, and diamond element types (+rotated)

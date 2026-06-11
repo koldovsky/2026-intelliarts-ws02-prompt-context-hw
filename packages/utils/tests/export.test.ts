@@ -28,6 +28,25 @@ describe("exportToCanvas", async () => {
     expect(canvas.width).toBe(200);
     expect(canvas.height).toBe(200);
   });
+
+  it("when maxWidthOrHeight is supplied", async () => {
+    const consoleSpy = vi
+      .spyOn(console, "warn")
+      .mockImplementationOnce(() => void 0);
+
+    const canvas = await utils.exportToCanvas({
+      ...diagramFactory({ elementOverrides: { width: 100, height: 100 } }),
+      getDimensions: () => ({ width: 1, height: 1, scale: 1 }),
+      maxWidthOrHeight: 60,
+    });
+
+    expect(consoleSpy).toHaveBeenCalledWith(
+      "`getDimensions()` is ignored when `maxWidthOrHeight` is supplied.",
+    );
+    expect(canvas.width).toBe(60);
+    expect(canvas.height).toBe(60);
+    consoleSpy.mockRestore();
+  });
 });
 
 describe("exportToBlob", async () => {
