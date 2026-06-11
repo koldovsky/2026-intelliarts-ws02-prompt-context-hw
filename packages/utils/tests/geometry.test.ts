@@ -160,4 +160,23 @@ describe("line and line", () => {
     expect(segmentsIntersectAt(lineE, lineD)).toBe(null);
     expect(segmentsIntersectAt(lineF, lineG)).toBe(null);
   });
+
+  it("treats segment endpoints as on the line", () => {
+    expect(pointOnLineSegment(pointFrom(1, 4), lineA)).toBe(true);
+    expect(pointOnLineSegment(pointFrom(3, 4), lineA)).toBe(true);
+  });
+
+  it("still returns null for collinear overlap and shared spans", () => {
+    const overlapping: LineSegment<GlobalPoint> = lineSegment(
+      pointFrom(2, 4),
+      pointFrom(4, 4),
+    );
+    const contained: LineSegment<GlobalPoint> = lineSegment(
+      pointFrom(1.5, 4),
+      pointFrom(2.5, 4),
+    );
+
+    expect(segmentsIntersectAt(lineA, overlapping)).toBe(null);
+    expect(segmentsIntersectAt(lineA, contained)).toBe(null);
+  });
 });
