@@ -1,5 +1,13 @@
 # Prompt artifact: add-utils-tests
 
+## Baseline (weak)
+
+```text
+Add unit tests for packages/utils/src covering geometry, bounds, and export helpers;
+include edge cases such as segments touching at endpoints, points on boundaries,
+rotated elements vs axis-aligned boxes, and run yarn test:app packages/utils --watch=false.
+```
+
 ## Production — GPT-5.5 (markdown)
 
 ```markdown
@@ -49,6 +57,16 @@ Run `yarn test:app packages/utils --watch=false` before finishing.
 Target module: `packages/utils/src`
 Reference tests: `packages/utils/tests/geometry.test.ts`, `packages/utils/tests/withinBounds.test.ts`, `packages/utils/tests/export.test.ts`, `packages/utils/tests/utils.unmocked.test.ts`
 </context>
+
+<examples>
+describe("doLineSegmentsIntersect()", () => {
+  it("returns true when segments only touch at an endpoint", () => {
+    const a = lineSegment(pointFrom(0, 0), pointFrom(10, 0));
+    const b = lineSegment(pointFrom(10, 0), pointFrom(15, 5));
+    expect(doLineSegmentsIntersect(a, b)).toBe(true);
+  });
+});
+</examples>
 
 <constraints>
 - Do not edit production code unless a testability fix is required

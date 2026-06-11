@@ -53,7 +53,7 @@ constraints вручну («follow existing patterns», «run tests before finis
 
 ### Structural query — callers of `getBoundTextElement`
 
-```
+```bash
 codegraphcontext analyze callers getBoundTextElement
 ```
 

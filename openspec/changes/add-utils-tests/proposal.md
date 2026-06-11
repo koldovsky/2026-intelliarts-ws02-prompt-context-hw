@@ -1,3 +1,5 @@
+# Add utils edge-case tests
+
 ## Why
 
 `packages/utils/src` geometry, bounds, and export helpers lacked edge-case coverage.

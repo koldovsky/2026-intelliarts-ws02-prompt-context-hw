@@ -25,7 +25,7 @@ Spec: `openspec/changes/add-utils-tests/proposal.md`
 
 ## Adversarial prompt used
 
-```
+```text
 Review the changes in this PR. Find at least 3 concrete problems:
 wrong API usage, missing edge cases, security issues, test gaps, or spec mismatches.
 Cite file:line for each finding. If fewer than 3 real issues exist, explain why.

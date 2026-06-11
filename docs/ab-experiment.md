@@ -9,7 +9,8 @@ Add edge-case unit tests to `packages/utils` — geometry, bounds (withinBounds)
 ## Варіант A — Linear
 
 **Prompt:**
-```
+
+```text
 допоможи з тестами для packages/utils
 ```
 
@@ -31,7 +32,8 @@ Add edge-case unit tests to `packages/utils` — geometry, bounds (withinBounds)
 ## Варіант B — Context-engineered + thin spec
 
 **Prompt:**
-```
+
+```text
 Implement change `add-utils-tests`, follow spec at openspec/changes/add-utils-tests/proposal.md.
 Load skills/add-utils-tests/SKILL.md for step-by-step guidance.
 ```
